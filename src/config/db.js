@@ -1,16 +1,19 @@
-const mongoose=require("mongoose")
+const mongoose = require("mongoose")
 
 
 
-function connectDB(){
+function connectToDB() {
+
     mongoose.connect(process.env.MONGO_URI)
-    .then(()=>{
-        console.log("server is Connected to DB")
-    })
-    .catch(err=>{
-        console.log("error connecting to DB")
-        process.exit(1)
-    })
+        .then(() => {
+            console.log("server is connected to DB")
+        })
+        .catch(err => {
+            console.log("Error connecting to DB")
+            process.exit(1)
+        })
+
 }
 
-module.exports=connectDB
+
+module.exports = connectToDB

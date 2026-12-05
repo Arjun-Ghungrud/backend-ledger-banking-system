@@ -1,16 +1,33 @@
-const express= require('express');
-const authmiddleware=require('../middleware/auth.middleware')
-const accountcontroller=require('../controllers/account.controller')
-
-const router= express.Router();
+const express = require("express")
+const authMiddleware = require("../middleware/auth.middleware")
+const accountController = require("../controllers/account.controller")
 
 
-router.post("/",authmiddleware.authmiddleware,accountcontroller.createaccount)
+const router = express.Router()
 
 
-router.get("/",authmiddleware.authmiddleware,accountcontroller.getUserAccountController)
+
+/**
+ * - POST /api/accounts/
+ * - Create a new account
+ * - Protected Route
+ */
+router.post("/", authMiddleware.authMiddleware, accountController.createAccountController)
 
 
-router.get("/balance/:accountId",authmiddleware.authmiddleware,accountcontroller.getbalanceaccountController)
+/**
+ * - GET /api/accounts/
+ * - Get all accounts of the logged-in user
+ * - Protected Route
+ */
+router.get("/", authMiddleware.authMiddleware, accountController.getUserAccountsController)
 
-module.exports= router;
+
+/**
+ * - GET /api/accounts/balance/:accountId
+ */
+router.get("/balance/:accountId", authMiddleware.authMiddleware, accountController.getAccountBalanceController)
+
+
+
+module.exports = router

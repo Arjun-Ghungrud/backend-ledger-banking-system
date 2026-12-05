@@ -1,15 +1,31 @@
-const express= require('express');
-const cookieParser=require('cookie-parser')
-const authrouter= require('./routes/auth.routes')
-const accountrouter=require('./routes/account.routes')
-const transactionrouter=require('./routes/transaction.routes')
-const app= express();
+const express = require("express")
+const cookieParser = require("cookie-parser")
+
+
+
+const app = express()
+
 
 app.use(express.json())
 app.use(cookieParser())
 
-app.use("/api/auth",authrouter)
-app.use("/api/account",accountrouter)
-app.use("/api/transaction",transactionrouter)
-module.exports= app;
+/**
+ * - Routes required
+ */
+const authRouter = require("./routes/auth.routes")
+const accountRouter = require("./routes/account.routes")
+const transactionRoutes = require("./routes/transaction.routes")
 
+/**
+ * - Use Routes
+ */
+
+app.get("/", (req, res) => {
+    res.send("Ledger Service is up and running")
+})
+
+app.use("/api/auth", authRouter)
+app.use("/api/accounts", accountRouter)
+app.use("/api/transactions", transactionRoutes)
+
+module.exports = app

@@ -1,10 +1,21 @@
-const {Router}=require('express');
-const authmiddleware=require('../middleware/auth.middleware')
-const transactionController=require("../controllers/transaction.controller")
-const transactionRoutes=Router()
+const { Router } = require('express');
+const authMiddleware = require('../middleware/auth.middleware');
+const transactionController = require("../controllers/transaction.controller")
 
-transactionRoutes.post("/",authmiddleware.authmiddleware,transactionController.createTransaction)
+const transactionRoutes = Router();
 
-transactionRoutes.post("/system/initialfund",authmiddleware.authsystemuserMiddleware,transactionController.createInitialfund)
+/**
+ * - POST /api/transactions/
+ * - Create a new transaction
+ */
 
-module.exports=transactionRoutes
+transactionRoutes.post("/", authMiddleware.authMiddleware, transactionController.createTransaction)
+
+
+/**
+ * - POST /api/transactions/system/initial-funds
+ * - Create initial funds transaction from system user
+ */
+transactionRoutes.post("/system/initial-funds", authMiddleware.authSystemUserMiddleware, transactionController.createInitialFundsTransaction)
+
+module.exports = transactionRoutes;
